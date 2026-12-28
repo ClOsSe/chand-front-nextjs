@@ -9,6 +9,14 @@ const loadSelectedTokenKeys = (): string[] => {
     return [];
   }
 };
+const loadTokenOrder = (): string[] => {
+  try {
+    const saved = localStorage.getItem("tokenOrder");
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+};
 const loadSelectedViewModel = (): ViewModelType => {
   try {
     const saved = localStorage.getItem("SelectedViewModel");
@@ -39,6 +47,7 @@ type SettingsState = {
   viewModel: ViewModelType;
   priceColor: PriceColorType;
   selectedTokenKeys: string[];
+  tokenOrder: string[];
 };
 
 const initialState: SettingsState = {
@@ -46,6 +55,7 @@ const initialState: SettingsState = {
   viewModel: loadSelectedViewModel(),
   priceColor: loadSelectedPriceColor(),
   selectedTokenKeys: loadSelectedTokenKeys(),
+  tokenOrder: loadTokenOrder(),
 };
 
 const settingsSlice = createSlice({
@@ -77,10 +87,13 @@ const settingsSlice = createSlice({
     clearSelectedTokens(state) {
       state.selectedTokenKeys = [];
     },
+    setTokenOrder(state, action: PayloadAction<string[]>) {
+      state.tokenOrder = action.payload;
+    },
   },
 });
 
-export const { clearSelectedTokens, setCalendarType,setViewModelType,setPriceColorType, toggleSelectedToken } =
+export const { clearSelectedTokens, setCalendarType,setViewModelType,setPriceColorType, setTokenOrder, toggleSelectedToken } =
   settingsSlice.actions;
 
 export default settingsSlice.reducer;

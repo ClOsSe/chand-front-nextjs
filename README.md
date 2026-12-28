@@ -13,6 +13,7 @@ Address : https://chand-front-nextjs.webinaexpert.workers.dev
 - پشتیبانی از RTL برای فارسی و LTR برای انگلیسی
 - تغییر تم روشن/تاریک
 - تنظیم نوع نمایش لیست، رنگ تغییر قیمت، نوع تقویم و فیلتر توکن‌های منتخب
+- جابه‌جایی کارت‌ها با drag & drop و حفظ ترتیب آن‌ها بعد از رفرش
 - نگهداری تنظیمات کاربر در Redux و `localStorage`
 - API route داخلی برای proxy کردن درخواست‌ها به backend
 - آماده برای build و deploy روی Cloudflare Workers
@@ -32,6 +33,7 @@ Address : https://chand-front-nextjs.webinaexpert.workers.dev
 | HTTP Client | Axios |
 | Form | React Hook Form, Zod, `@hookform/resolvers` |
 | Chart | Recharts |
+| Drag & Drop | dnd-kit |
 | Icons | lucide-react |
 | Toast | Sonner |
 | Lint | ESLint `9`, eslint-config-next |
@@ -236,7 +238,7 @@ sliceهای فعلی:
 
 | Slice | کاربرد |
 | --- | --- |
-| `settings` | تقویم، مدل نمایش، رنگ تغییر قیمت و توکن‌های منتخب |
+| `settings` | تقویم، مدل نمایش، رنگ تغییر قیمت، توکن‌های منتخب و ترتیب کارت‌ها |
 | `app` | state عمومی برنامه |
 
 hookهای تایپ‌شده Redux:
@@ -320,7 +322,8 @@ src/components/price/
 
 | فایل | کاربرد |
 | --- | --- |
-| `token-list.tsx` | دریافت و نمایش لیست توکن‌ها |
+| `token-list.tsx` | دریافت، نمایش و مرتب‌سازی لیست توکن‌ها |
+| `sortable-token-card.tsx` | پوسته قابل جابه‌جایی هر کارت |
 | `price-symmary.tsx` | نمایش قیمت آخر و تغییر قیمت |
 | `mini-price-chart.tsx` | نمودار کوچک داخل هر آیتم |
 | `main-price-chart.tsx` | bottom sheet جزئیات توکن |
@@ -339,7 +342,10 @@ src/lib/price/chart-data.ts
 src/lib/price/format-price.ts
 src/lib/price/token-icon.ts
 src/lib/price/token-key.ts
+src/lib/price/token-order.ts
 ```
+
+ترتیب کارت‌ها با کلید `tokenOrder` در `localStorage` همان مرورگر ذخیره می‌شود. توکن‌های جدید backend به انتهای لیست اضافه می‌شوند و توکن‌هایی که فیلتر شده‌اند یا موقتا در پاسخ نیستند جای خود را حفظ می‌کنند.
 
 ## Layout Components
 

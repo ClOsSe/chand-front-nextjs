@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Area, AreaChart, Line, ResponsiveContainer, YAxis } from "recharts";
 
 import type { PriceList } from "@/types/price";
@@ -9,7 +10,8 @@ type Props = {
   prices: PriceList[];
 };
 
-export function MiniPriceChart({ prices }: Props) {
+// Memoized so that dropping a card doesn't redraw the chart of every card.
+export const MiniPriceChart = memo(function MiniPriceChart({ prices }: Props) {
   const data = toPriceChartData(prices);
 
   if (data.length < 2) {
@@ -51,4 +53,4 @@ export function MiniPriceChart({ prices }: Props) {
       </ResponsiveContainer>
     </div>
   );
-}
+});
