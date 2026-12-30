@@ -4,6 +4,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-05-09",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // next-themes sends a function to the browser as text. With the default (true) that text
+  // calls a helper that only exists in the Worker, so the dark theme is applied too late.
+  "keep_names": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
