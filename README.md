@@ -22,7 +22,7 @@ Address : https://chand-front-nextjs.webinaexpert.workers.dev
 
 | بخش | ابزار |
 | --- | --- |
-| Framework | Next.js `15.5.18` |
+| Framework | Next.js `16.5.3` |
 | UI Runtime | React `19.2.6`, React DOM `19.2.6` |
 | زبان | TypeScript `5` |
 | Styling | Tailwind CSS `4`, `@tailwindcss/postcss` |
@@ -44,8 +44,10 @@ Address : https://chand-front-nextjs.webinaexpert.workers.dev
 نسخه Next.js نصب‌شده با این نسخه‌های Node سازگار است:
 
 ```txt
-^18.18.0 || ^19.8.0 || >=20.0.0
+>=20.9.0
 ```
+
+برای `npm run preview` و `npm run deploy` نسخه Wrangler به Node `22.19.0` یا بالاتر نیاز دارد.
 
 برای هماهنگی با `package-lock.json` از npm استفاده شده است.
 
@@ -185,6 +187,8 @@ src/middleware.ts
 
 - اضافه و مدیریت کردن locale با `next-intl/middleware`
 - کنترل دسترسی با cookie به نام `token`
+
+Next.js 16 هنگام build پیشنهاد می‌کند این فایل به `proxy.ts` تغییر نام دهد. این کار را انجام ندهید: `proxy` فقط روی Node.js runtime اجرا می‌شود و پشتیبانی OpenNext از آن روی Cloudflare هنوز آزمایشی است.
 
 مسیرهای عمومی:
 
