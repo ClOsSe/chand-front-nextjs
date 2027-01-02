@@ -2,25 +2,23 @@
 
 import type { Locale } from "@/config/i18n";
 import type { Token } from "@/types/price";
-import { ChartCandlestick, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { toast } from "sonner";
+import { CandlesIcon } from "@/components/chart/candles-icon";
 import { Button } from "@/components/ui";
-import { formatCandleLength } from "@/lib/chart/chart-format";
 import { getTokenMarket } from "@/lib/market/markets";
-import { toPriceCandleSeries } from "@/lib/price/price-candles";
+import { FullPriceChart } from "./full-price-chart";
 import { getTokenIcon } from "@/lib/price/token-icon";
 import PriceSummary from "./price-symmary";
+import { useAppSelector } from "@/store/hooks";
 
-// Loaded when a card is opened, because the chart library is large.
-const CandleChart = dynamic(
-  () => import("@/components/chart/candle-chart").then((m) => m.CandleChart),
-  { ssr: false },
-);
+// Not part of the page itself, because the chart library is large.
+const loadAnalysisScreen = () => import("@/components/chart/analysis-screen");
 const AnalysisScreen = dynamic(
-  () =>
-    import("@/components/chart/analysis-screen").then((m) => m.AnalysisScreen),
+  () => loadAnalysisScreen().then((module) => module.AnalysisScreen),
   { ssr: false },
 );
 
@@ -32,17 +30,46 @@ type Props = {
 
 export function MainPriceChart({ token, locale, onClose }: Props) {
   const t = useTranslations("analysis");
+  const tErrors = useTranslations("auth.errors");
+  const priceColor = useAppSelector((state) => state.settings.priceColor);
   const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
-  const series = useMemo(() => toPriceCandleSeries(token.ps), [token.ps]);
+  const [isLoading, startLoading] = useTransition();
   const market = getTokenMarket(token);
   const tokenIcon = getTokenIcon(token);
 
   const title = locale === "fa" ? token.fa : token.en;
 
   const openAnalysis = () => {
-    window.history.pushState(null, "");
-    setIsAnalysisOpen(true);
+    startLoading(async () => {
+      try {
+        // If this failed while the screen is already shown, the whole page would be
+        // replaced by an error.
+        await loadAnalysisScreen();
+        setIsAnalysisOpen(true);
+      } catch {
+        toast.error(tErrors("network"));
+      }
+    });
   };
+
+  const closeAnalysis = () => {
+    setIsAnalysisOpen(false);
+    window.history.back();
+  };
+
+  // The analysis has its own history entry, so that the back button closes only that.
+  useEffect(() => {
+    if (!isAnalysisOpen) {
+      return;
+    }
+
+    const handleBack = () => setIsAnalysisOpen(false);
+
+    window.history.pushState(null, "");
+    window.addEventListener("popstate", handleBack);
+
+    return () => window.removeEventListener("popstate", handleBack);
+  }, [isAnalysisOpen]);
 
   return (
     <>
@@ -78,29 +105,28 @@ export function MainPriceChart({ token, locale, onClose }: Props) {
                 <X className="size-6" />
               </button>
               {market && (
-                <Button size="lg" className="mb-8 gap-2" onClick={openAnalysis}>
-                  <ChartCandlestick className="size-5" />
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  className="mb-8 gap-2 border-(--border)"
+                  disabled={isLoading}
+                  onClick={openAnalysis}
+                >
+                  <CandlesIcon className="size-6" />
                   {t("open")}
                 </Button>
               )}
             </div>
           </div>
 
-          {series.candles.length > 1 && (
-            <>
-              <div className="h-72">
-                <CandleChart series={series} locale={locale} />
-              </div>
-              <p
-                dir="auto"
-                className="mt-1 text-center text-xs text-(--tab-inactive-fg)"
-              >
-                {t("candleLength", {
-                  length: formatCandleLength(series.duration, locale),
-                })}
-              </p>
-            </>
-          )}
+          <div
+            className={[
+              "h-72",
+              priceColor === "red" ? "text-red-500" : "text-green-500",
+            ].join(" ")}
+          >
+            <FullPriceChart prices={token.ps} locale={locale} />
+          </div>
         </section>
       </div>
 
@@ -108,9 +134,8 @@ export function MainPriceChart({ token, locale, onClose }: Props) {
         <AnalysisScreen
           token={token}
           market={market}
-          appSeries={series}
           locale={locale}
-          onClose={() => setIsAnalysisOpen(false)}
+          onClose={closeAnalysis}
         />
       )}
     </>

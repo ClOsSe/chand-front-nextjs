@@ -3,12 +3,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { RotateCwSquare, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui";
 import type { Locale } from "@/config/i18n";
 import { createPriceFormatter, formatCandleLength } from "@/lib/chart/chart-format";
 import { candleDurations, candleIntervals } from "@/lib/market/markets";
 import { isMarketOpen } from "@/lib/market/trading-hours";
+import { toPriceCandleSeries } from "@/lib/price/price-candles";
 import { getTokenIcon } from "@/lib/price/token-icon";
 import { getTokenKey } from "@/lib/price/token-key";
 import { cn } from "@/lib/utils";
@@ -24,40 +25,22 @@ import { useFullscreen } from "./use-fullscreen";
 type Props = {
   token: Token;
   market: Market;
-  /** The chart of the app's own prices. */
-  appSeries: CandleSeries;
   locale: Locale;
   onClose: () => void;
 };
 
-/** Expects its own entry in the browser history, so that the back button closes only this screen. */
-export function AnalysisScreen({
-  token,
-  market,
-  appSeries,
-  locale,
-  onClose,
-}: Props) {
+export function AnalysisScreen({ token, market, locale, onClose }: Props) {
   const t = useTranslations("analysis");
   const tErrors = useTranslations("auth");
   const [tab, setTab] = useState<"global" | "app">("global");
   const [candleInterval, setCandleInterval] = useState<CandleInterval>("1d");
   const [isRotated, setIsRotated] = useState(false);
   const { isFullscreen, toggleFullscreen } = useFullscreen();
-  const isClosing = useRef(false);
   const isGlobal = tab === "global";
   const { data, error, dataUpdatedAt, isFetching, refetch } = useQuery({
     ...marketCandlesQueryOptions(market.id, candleInterval),
     enabled: isGlobal,
   });
-
-  const close = () => {
-    // A second click before the browser has gone back would leave the app.
-    if (!isClosing.current) {
-      isClosing.current = true;
-      window.history.back();
-    }
-  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -68,19 +51,16 @@ export function AnalysisScreen({
       if (isFullscreen) {
         toggleFullscreen();
       } else {
-        close();
+        onClose();
       }
     };
 
-    window.addEventListener("popstate", onClose);
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      window.removeEventListener("popstate", onClose);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   });
 
+  const appSeries = useMemo(() => toPriceCandleSeries(token.ps), [token.ps]);
   const globalSeries: CandleSeries = {
     candles: data ?? [],
     duration: candleDurations[candleInterval],
@@ -136,13 +116,13 @@ export function AnalysisScreen({
             type="button"
             autoFocus
             aria-label={t("close")}
-            onClick={close}
+            onClick={onClose}
             className="p-2"
           >
             <X className="size-6" />
           </button>
           <div
-            className="size-8 shrink-0 rounded-full bg-white bg-cover bg-center ring-1 ring-(--border)"
+            className="hidden size-8 shrink-0 rounded-full bg-white bg-cover bg-center ring-1 ring-(--border) @min-[22rem]:block"
             style={{ backgroundImage: `url("${tokenIcon.src}")` }}
           />
           <div className="min-w-0">
