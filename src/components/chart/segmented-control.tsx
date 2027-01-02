@@ -26,7 +26,7 @@ export function SegmentedControl<T extends string>({
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "h-8 flex-1 rounded-md px-3 whitespace-nowrap",
+            "h-8 flex-1 rounded-md px-2 whitespace-nowrap",
             option.value === value &&
               "bg-(--tab-active-bg) font-medium text-(--tab-active-fg) shadow-sm",
           )}

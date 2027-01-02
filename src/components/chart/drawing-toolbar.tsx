@@ -35,7 +35,7 @@ export function DrawingToolbar({ drawings }: Props) {
     <div
       role="toolbar"
       aria-label={t("drawingTools")}
-      className="flex shrink-0 border-t border-(--border) p-1 @xl:w-16 @xl:flex-col @xl:border-t-0 @xl:border-r"
+      className="flex shrink-0 border-t border-(--border) p-1 @lg:w-16 @lg:flex-col @lg:border-t-0 @lg:border-r"
     >
       {drawingTools.map((tool) => (
         <ToolbarButton
@@ -79,14 +79,16 @@ function ToolbarButton({ icon: Icon, label, ...props }: ToolbarButtonProps) {
   return (
     <button
       type="button"
+      title={label}
       className={cn(
-        "flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-[11px] leading-none whitespace-nowrap @xl:max-h-14 @xl:py-0",
+        "flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-[11px] leading-none whitespace-nowrap @lg:max-h-14 @lg:py-0",
         "disabled:opacity-40 aria-pressed:bg-blue-600 aria-pressed:text-white",
       )}
       {...props}
     >
       <Icon className="size-5 shrink-0" />
-      {label}
+      {/* A small phone held sideways has no room for it. */}
+      <span className="@lg:[@container(max-height:22rem)]:sr-only">{label}</span>
     </button>
   );
 }

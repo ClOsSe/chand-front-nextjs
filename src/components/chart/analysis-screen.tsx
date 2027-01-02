@@ -120,7 +120,7 @@ export function AnalysisScreen({
       aria-modal="true"
       aria-label={`${t("open")} ${title}`}
       className={cn(
-        "@container fixed inset-0 z-60 flex touch-none flex-col bg-(--background) text-(--foreground) select-none",
+        "@container-size fixed inset-0 z-60 flex touch-none flex-col bg-(--background) text-(--foreground) select-none",
         isRotated &&
           "portrait:inset-auto portrait:top-0 portrait:left-0 portrait:h-[100dvw] portrait:w-[100dvh] portrait:origin-top-left portrait:translate-x-[100dvw] portrait:rotate-90",
       )}
@@ -166,7 +166,7 @@ export function AnalysisScreen({
           </button>
         </div>
 
-        <div className="flex flex-col gap-2 @xl:flex-row">
+        <div className="flex flex-col gap-2 @lg:flex-row">
           <SegmentedControl
             label={t("market")}
             options={[

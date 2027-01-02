@@ -67,7 +67,7 @@ export function AnalysisChart({
   return (
     <div
       dir="ltr"
-      className="flex min-h-0 flex-1 flex-col-reverse @xl:flex-row"
+      className="flex min-h-0 flex-1 flex-col-reverse @lg:flex-row"
     >
       {!isFullscreen && <DrawingToolbar drawings={drawings} />}
 

@@ -74,7 +74,7 @@
     },
     "candleLength": "Each candle: {length}",
     "source": "Source: Kraken, updated {time}",
-    "marketClosed": "The market is closed. Showing the last price before it closed",
+    "marketClosed": "The market is closed. Showing the last price",
     "updateFailed": "Update failed. The last price is from {time}",
     "loading": "Loading chart...",
     "notEnoughPrices": "Not enough prices to draw a chart",

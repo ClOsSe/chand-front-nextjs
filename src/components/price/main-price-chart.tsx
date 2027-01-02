@@ -57,7 +57,7 @@ export function MainPriceChart({ token, locale, onClose }: Props) {
           dir="ltr"
           className="relative z-10 max-h-dvh w-full overflow-y-auto rounded-t-3xl bg-(--background) p-5 text-(--foreground) shadow-2xl"
         >
-          <div className="mb-4 flex items-start justify-between">
+          <div className="mb-4 flex justify-between">
             <div className="mx-2 my-8">
               <div
                 role="img"
@@ -73,9 +73,17 @@ export function MainPriceChart({ token, locale, onClose }: Props) {
               <PriceSummary token={token} locale={locale} />
             </div>
 
-            <button onClick={onClose} aria-label="Close">
-              <X className="size-6" />
-            </button>
+            <div className="flex flex-col items-end justify-between">
+              <button onClick={onClose} aria-label="Close">
+                <X className="size-6" />
+              </button>
+              {market && (
+                <Button size="lg" className="mb-8 gap-2" onClick={openAnalysis}>
+                  <ChartCandlestick className="size-5" />
+                  {t("open")}
+                </Button>
+              )}
+            </div>
           </div>
 
           {series.candles.length > 1 && (
@@ -92,18 +100,6 @@ export function MainPriceChart({ token, locale, onClose }: Props) {
                 })}
               </p>
             </>
-          )}
-
-          {market && (
-            <Button
-              size="lg"
-              className="mt-4 w-full gap-2"
-              onClick={openAnalysis}
-            >
-              <ChartCandlestick className="size-5" />
-              <span>{t("open")}</span>
-              <span>{market.pair}</span>
-            </Button>
           )}
         </section>
       </div>
