@@ -10,7 +10,7 @@ import { AppProviders } from "@/providers/app";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Chand",
+  title: "Now Chand?!",
   description: "Modern financial market tracking application",
 };
 
