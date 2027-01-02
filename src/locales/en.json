@@ -48,6 +48,61 @@
     "dark": "Dark Mode",
     "logout": "Logout"
   },
+  "analysis": {
+    "open": "Analyze",
+    "close": "Close",
+    "rotate": "Rotate chart",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "chart": "Candlestick chart",
+    "market": "Market",
+    "globalMarket": "Global market",
+    "appPrice": "App price",
+    "interval": "Interval",
+    "intervals": {
+      "15m": "15 min",
+      "1h": "1 hour",
+      "4h": "4 hours",
+      "1d": "Daily",
+      "1w": "Weekly"
+    },
+    "prices": {
+      "open": "O",
+      "high": "H",
+      "low": "L",
+      "close": "C"
+    },
+    "candleLength": "Each candle: {length}",
+    "source": "Source: Kraken, updated {time}",
+    "marketClosed": "The market is closed. Showing the last price before it closed",
+    "updateFailed": "Update failed. The last price is from {time}",
+    "loading": "Loading chart...",
+    "notEnoughPrices": "Not enough prices to draw a chart",
+    "tryAgain": "Try again",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showLatest": "Show latest price",
+    "drawingTools": "Drawing tools",
+    "tools": {
+      "segment": "Line",
+      "rayLine": "Ray",
+      "priceLevel": "Level",
+      "priceTag": "Price",
+      "fibonacci": "Fib",
+      "brush": "Brush"
+    },
+    "hints": {
+      "segment": "Pick two points on the chart",
+      "rayLine": "Pick a start point, then a direction",
+      "priceLevel": "Pick a price on the chart",
+      "priceTag": "Pick a point on the chart",
+      "fibonacci": "Pick where the move starts and ends",
+      "brush": "Draw on the chart"
+    },
+    "delete": "Delete",
+    "clear": "Clear all",
+    "undo": "Undo"
+  },
   "auth": {
     "loginTitle": "Login to Your Account",
     "loginDescription": "Enter your email below to login to your account",

@@ -206,11 +206,13 @@ export function TokenList({ locale }: Props) {
           </section>
         </SortableContext>
       </DndContext>
-      <MainPriceChart
-        token={selectedToken}
-        locale={locale}
-        onClose={() => setSelectedToken(null)}
-      />
+      {selectedToken && (
+        <MainPriceChart
+          token={selectedToken}
+          locale={locale}
+          onClose={() => setSelectedToken(null)}
+        />
+      )}
     </>
   );
 }
