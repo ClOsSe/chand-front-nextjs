@@ -51,7 +51,7 @@ const commodityRules: [RegExp, string | null][] = [
   [/\b(SILVER|XAG)|نقره/, "SILVER"],
   [/\b(WTI|USOIL)\b|تگزاس/, "WTI"],
   [/\b(BRENT|UKOIL)\b|برنت|^(CRUDE )?OIL$|^نفت( خام)?$/m, "BRENT"],
-  [/\b(GOLD|XAU|OUNCE|AZADI|EMAMI|GERAMI|HALF|QUARTER|GRAM)|طلا|سکه|مثقال|^انس/m, "GOLD"],
+  [/\b(GOLD|XAU|OUNCE|MITHQAL|AZADI|EMAMI|GERAMI|HALF|QUARTER|GRAM)|طلا|سکه|مثقال|^انس/m, "GOLD"],
 ];
 
 export function getMarket(id: string | null) {

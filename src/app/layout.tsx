@@ -1,5 +1,18 @@
 import { ReactNode } from "react";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// Has both Persian and Latin letters.
+const vazir = localFont({
+  src: [
+    { path: "./fonts/Vazir-Thin.woff2", weight: "100" },
+    { path: "./fonts/Vazir.woff2", weight: "400" },
+    { path: "./fonts/Vazir-Medium.woff2", weight: "500" },
+    { path: "./fonts/Vazir-Bold.woff2", weight: "700" },
+  ],
+  fallback: ["system-ui", "sans-serif"],
+});
+
 export const metadata = {
   icons: {
     icon: "/fav.png",
@@ -18,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body className={vazir.className}>{children}</body>
     </html>
   );
 }

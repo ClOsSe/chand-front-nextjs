@@ -43,7 +43,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       <AppProviders>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
-          <Toaster richColors position="top-center" />
+          <Toaster
+            richColors
+            position="top-center"
+            style={{ fontFamily: "inherit" }}
+          />
         </NextIntlClientProvider>
       </AppProviders>
     </div>
